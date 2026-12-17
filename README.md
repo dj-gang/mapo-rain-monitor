@@ -29,7 +29,7 @@ Variables (선택)
 ## 실행 시각
 
 GitHub Actions `schedule`은 부하 시 지연·누락될 수 있습니다([문서](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule)).
-그래서 09:00 정시 실행은 외부 크론이 `workflow_dispatch`를 호출하고, `schedule`(09:13 / 09:47 / 10:27)은 그날 성공 실행이 없을 때만 동작하는 백업입니다.
+그래서 09:00 정시 실행은 외부 크론이 `workflow_dispatch`를 호출하고, `schedule`(09:13 / 09:47 / 10:27)은 그날 성공 실행이 없을 때만 동작하는 백업입니다. GitHub가 예약 실행을 몇 시간씩 늦게 돌리는 경우가 있어, 09~12시 KST를 벗어나 시작된 예약 실행은 보내지 않고 건너뜁니다.
 
 외부 크론 설정 (예: [cron-job.org](https://cron-job.org), 시간대 Asia/Seoul, 매일 09:00):
 - URL: `https://api.github.com/repos/<owner>/<repo>/actions/workflows/monitor.yml/dispatches`
